@@ -1,8 +1,18 @@
- # Mental Health Trends and Socioeconomic Factors
+# Mental Health Trends and Socioeconomic Factors
 
 Daniel Saida
 
 How did estimated depression and anxiety prevalence in Israel change between 1990 and 2017? This project compares Israel with other countries and territories, then asks whether unemployment and GDP per capita track the patterns. The goal is to see how much information an economic indicator adds when following national health trends.
+
+## Main findings
+
+The results below use the World Bank data retrieved on 26 December 2026.
+
+- **Israel and the other 194 locations.** From 1990 to 2017, estimated depression prevalence fell by 0.179 percentage points in Israel. The median decline elsewhere was 0.016 points. Anxiety prevalence in Israel changed by only +0.001 points.
+- **Unemployment in Israel.** The correlation with depression was 0.749 across 27 annual observations and 0.041 across 26 year-to-year changes. The correlations with anxiety were negative in both comparisons.
+- **GDP per capita in 2017.** Across 191 locations, the rank correlation was close to zero for depression (−0.041) and positive for anxiety (0.515). The pattern was similar for the 179 locations with both economic indicators.
+
+For annual monitoring, I would track depression and anxiety separately and compare their changes with unemployment. From 2008 to 2009, unemployment rose in Israel while the two prevalence estimates moved in opposite directions.
 
 ## Data and scope
 
@@ -23,9 +33,11 @@ python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-Open [analysis.ipynb](analysis.ipynb) in JupyterLab and run the cells in order. The default settings use KaggleHub and the [World Bank API](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures). Both need an internet connection. If Kaggle requests authentication, use its normal sign-in flow outside the notebook.
+Open [analysis.ipynb](analysis.ipynb) in JupyterLab. Leave `health_source = "kaggle"` and `economic_source = "api"` in the first code cell. Restart the kernel and run all cells in order. The default settings use KaggleHub and the [World Bank API](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures). Both need an internet connection. If Kaggle requests authentication, use its normal sign-in flow outside the notebook.
 
-The notebook uses pandas and NumPy to check coverage and join the sources. It displays the sample sizes, missing data and descriptive statistics, followed by two exploratory Matplotlib plots. The statistical comparisons and final interpretation are still in progress.
+Check the source settings and both update dates in the output. The notebook uses pandas and NumPy for the data checks and comparisons. Sections 7–9 contain the results for the three hypotheses. Section 10 produces four Matplotlib figures covering prevalence over time, changes since 1990, GDP per capita in 2017 and annual changes in Israel. Section 11 summarizes the findings.
+
+If the World Bank release has changed, compare the new tables with the figures and written findings before using the numbers below.
 
 ## Data coverage check
 
@@ -37,7 +49,7 @@ The API and the saved extracts covered the same 191 locations in 2017, but 33 GD
 
 ## Alternative inputs
 
-If the automatic health download is unavailable, download the dataset linked above. Save `Mental health Depression disorder Data.csv` as `mental_health_original.csv` in a folder called `inputs` next to the project folder. Set `health_source = "file"`. This setting leaves the economic API requests enabled.
+If the automatic health download is unavailable, download the dataset linked above. Save `Mental health Depression disorder Data.csv` as `mental_health_original.csv` in `../inputs/`, a folder next to the project folder. Set `health_source = "file"`. This setting leaves the economic API requests enabled.
 
 For an offline comparison, also set `economic_source = "snapshot"` and save the following [Open Numbers extracts](https://github.com/open-numbers/ddf--world_bank--world_development_indicators/tree/4252d91d988efc0f116d4fa48e92357b778729e5) in that input folder.
 
