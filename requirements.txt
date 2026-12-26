@@ -1,0 +1,8 @@
+jupyterlab
+ipykernel
+ipython
+numpy
+pandas
+matplotlib
+requests
+kagglehub

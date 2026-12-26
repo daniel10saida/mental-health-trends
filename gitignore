@@ -1,0 +1,6 @@
+# Track only the files used to run and explain the analysis.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/analysis.ipynb
