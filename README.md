@@ -29,7 +29,11 @@ The notebook uses pandas and NumPy to check coverage and join the sources. It di
 
 ## Data coverage check
 
-In the saved extracts, both joins preserved 5,460 health observations across 195 locations. Of the 191 locations with GDP in 2017, 12 had no unemployment observation. Requiring both indicators would reduce the GDP comparison to 179 locations. The notebook lists the 12 locations so the difference can be checked. These counts describe the saved extracts. Current API coverage can differ.
+On 26 December 2026, both World Bank series showed an update date of 16 December 2026. Both joins preserved all 5,460 health observations across 195 locations. Israel had both economic measures for all 27 years from 1991 to 2017.
+
+For 2017, 191 locations had GDP data and 179 had both indicators. The GDP comparison includes the 12 locations without an unemployment estimate because it only needs GDP and the health measures.
+
+The API and the saved extracts covered the same 191 locations in 2017, but 33 GDP values differed after rounding to cents. For example, Qatar's GDP per person was 60,265.42 in the API and 64,497.70 in the saved extract, both in constant 2015 US dollars. The default analysis uses the API for both economic indicators.
 
 ## Alternative inputs
 
